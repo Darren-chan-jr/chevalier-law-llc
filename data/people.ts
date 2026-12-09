@@ -179,39 +179,6 @@ export const people: Person[] = [
     banner: "/melissa_leong.png"
   },
   {
-    // DRAFTED from the firm's current profile (chevalierlawllc.com/mark-go). Please ask the firm to confirm.
-    slug: "mark-go",
-    name: "Mark Go",
-    title: "Of Counsel",
-    practices: ["mergers-and-acquisitions", "corporate-and-commercial", "arbitration-and-commercial-litigation"],
-    practiceAreas: ["Mergers & Acquisitions", "Corporate & Commercial", "Civil & Criminal Litigation"],
-    biography: [
-      "Mark is Of Counsel at Chevalier Law LLC. His practice covers mergers and acquisitions, corporate and commercial matters, and civil and criminal litigation.",
-      "Mark has spent several years in private practice, including as an equity partner of a law firm. He was also the sole legal counsel, and later regional counsel, of the Economic Development Board of Singapore (EDB).",
-      "In the private sector, Mark has served as regional counsel to several multinational corporations, supporting multiple business units and functions, and as Head of Legal of the listed companies Hanwell Holdings Ltd, Intraco Limited and Tat Seng Packaging Group Ltd.",
-      "Mark graduated from the University of Buckingham in 1996 and is admitted to practise in Singapore."
-    ],
-    experience: [
-      "At EDB, negotiated a S$5 billion project with a European solar company to establish a solar panel manufacturing plant in Singapore.",
-      "At EDB, provided legal support to its 7 divisions, its 19 overseas offices across North America, Europe and Asia, Seeds Capital Pte Ltd and the Business Angels Scheme, as well as its human resource, finance and audit functions.",
-      "As regional counsel for Bombardier (Singapore) Pte Ltd, negotiated the sale of MRT trains for the Downtown Line project to the Land Transport Authority.",
-      "As regional counsel for BASF South East Asia Pte Ltd, supported 3 business units across 15 Asia-Pacific countries with a combined annual turnover of €3 billion.",
-      "As regional counsel for Hempel (Singapore) Pte Ltd, supported all 3 lines of business across 7 South East Asian countries.",
-      "Acted for claimants in insurance claims at trial.",
-      "Retained by an e-commerce company for legal work on e-payment gateways and software development.",
-      "Acted in civil matters including the purchase of crew boats, landlord and tenant disputes, shareholders' agreements, sales and distribution agreements and divorce proceedings.",
-      "Defended an accused person in a maid abuse case, securing an acquittal.",
-      "Defended an accused person charged with attempted murder, securing a reduction of the charge to a lesser offence.",
-      "Acted in criminal matters including drink driving, drug possession, outrage of modesty and causing grievous hurt."
-    ],
-    awards: [],
-    email: "mark.go@chevalierlawllc.com",
-    mobile: "+65 8383 5003",
-    qualifications: ["University of Buckingham (1996)", "Admitted to the Singapore Bar"],
-    photo: "/people/mark.webp",
-    banner: "/mark.png"
-  },
-  {
     // DRAFTED from the firm's current profile (chevalierlawllc.com/nadiah-masud). Please ask the firm to confirm.
     slug: "nadiah-masud",
     name: "Nadiah Masud",
@@ -333,62 +300,18 @@ export const people: Person[] = [
     banner: "/vanessa_poon.png"
   },
   {
-    // DRAFTED from the firm's current profile (chevalierlawllc.com/casey-yew). Please ask the firm to confirm.
-    slug: "casey-yew",
-    name: "Casey Yew",
-    title: "Associate",
-    practices: ["capital-markets", "mergers-and-acquisitions", "private-equity-and-funds", "corporate-and-commercial"],
-    practiceAreas: ["Mergers & Acquisitions", "Capital Markets", "Funds", "Corporate Advisory"],
-    biography: [
-      "Casey is an Associate in the Corporate & Capital Markets Practice of Chevalier Law LLC. He completed both his Relevant Legal Training and his Practice Training at the firm.",
-      "Casey has been involved in multiple M&A transactions, corporate actions of listed companies, funds-related work and general corporate advisory matters.",
-      "Casey graduated with an LLB (First Class Honours) from the University of Birmingham and was called to the Bar in 2024."
-    ],
+    // Profile being prepared by Kai Sheng (Dec 2026). Shows "profile coming soon" until the content below is filled in
+    // and `profilePending` is removed. TODO: title, biography, education, admissions, contact details, photo.
+    slug: "sin-kai-sheng",
+    name: "Sin Kai Sheng",
+    title: "",
+    profilePending: true,
+    practices: ["capital-markets", "corporate-and-commercial", "china-practice"],
+    practiceAreas: ["Corporate", "Capital Markets", "China Practice"],
+    biography: [],
     experience: [],
     awards: [],
-    email: "casey.yew@chevalierlawllc.com",
-    phone: "+65 6980 8714",
-    qualifications: ["LLB (First Class Hons), University of Birmingham", "Called to the Bar (2024)"],
-    photo: "/people/casey-yew.webp",
-    banner: "/casey_yew.png"
-  },
-  {
-    // DRAFTED from the firm's current profile (chevalierlawllc.com/zhaobingying). Please ask the firm to confirm.
-    slug: "zhao-bing-ying",
-    name: "Zhao Bing Ying",
-    title: "Associate",
-    practices: ["capital-markets", "corporate-and-commercial"],
-    practiceAreas: ["Corporate & Capital Markets"],
-    biography: [
-      "Bing Ying is an Associate in the Corporate & Capital Markets Practice of Chevalier Law LLC.",
-      "Before joining the firm, she handled a range of corporate, commercial and tax matters. At Chevalier Law, she has been involved in corporate actions of public listed companies and general corporate advisory work.",
-      "Born and raised in Hangzhou, China, Bing Ying is fluent in Chinese and English. She holds a Bachelor of Arts in International Relations from The George Washington University (2020) and a Juris Doctor from Singapore Management University (2023), and was called to the Singapore Bar in 2024."
-    ],
-    experience: [],
-    awards: [],
-    email: "bingying.zhao@chevalierlawllc.com",
-    phone: "+65 6980 8721",
-    qualifications: ["BA (International Relations), The George Washington University (2020)", "Juris Doctor, Singapore Management University (2023)", "Called to the Singapore Bar (2024)"],
-    photo: "/people/zhao-bing-ying.webp",
-    banner: "/zhao_bing_ying.png"
-  },
-  {
-    // DRAFTED from the firm's current profile (chevalierlawllc.com/page53513319.html). Please ask the firm to confirm.
-    slug: "wong-tuck-yan",
-    name: "Wong Tuck Yan",
-    title: "Paralegal",
-    practices: ["ip-strategy-protection"],
-    practiceAreas: ["Intellectual Property"],
-    biography: [
-      "Tuck Yan is a Paralegal in the Intellectual Property and Technology Practice of Chevalier Law LLC, where he coordinates trademark filings across the ASEAN region, conducts intellectual property searches and reviews examination reports.",
-      "Before joining the firm, he worked on intellectual property, commercial and corporate, and civil litigation matters, and has handled company disputes, land matters, and family and estate matters.",
-      "Tuck Yan holds a Bachelor of Laws (Honours) from Nottingham Trent University and a postgraduate qualification from Bond University. He was called to the Bar in Australia and in Malaysia in 2021."
-    ],
-    experience: [],
-    awards: [],
-    qualifications: ["LLB (Hons), Nottingham Trent University", "Postgraduate qualification, Bond University", "Called to the Bar in Australia and Malaysia (2021)"],
-    photo: "/people/wong-tuck-yan.webp",
-    banner: "/wong_tuck_yan.png"
+    qualifications: [],
   },
 ];
 

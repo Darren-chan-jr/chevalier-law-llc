@@ -8,6 +8,14 @@ export default function PersonTile({ person }: { person: Pick<Person, "slug" | "
   return (
     <Link href={`/people/${person.slug}`} className="group block">
       <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
+        {!person.photo && (
+          // No photo yet: show initials on navy
+          <div className="absolute inset-0 flex items-center justify-center bg-brand">
+            <span className="font-display text-6xl tracking-wide text-brand-gold-light">
+              {person.name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("")}
+            </span>
+          </div>
+        )}
         {person.photo && (
           <Image
             src={person.photo}
@@ -24,7 +32,7 @@ export default function PersonTile({ person }: { person: Pick<Person, "slug" | "
         <h3 className="text-[22px] leading-tight transition-colors group-hover:text-brand-light sm:text-2xl">
           {person.name}
         </h3>
-        <p className="mt-1 text-[13px] uppercase tracking-[0.12em] text-slate-500">{person.title}</p>
+        {person.title && <p className="mt-1 text-[13px] uppercase tracking-[0.12em] text-slate-500">{person.title}</p>}
         <span className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-gold opacity-0 transition-opacity group-hover:opacity-100">
           View profile <ArrowRight size={13} />
         </span>

@@ -15,8 +15,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   const p = getPerson(params.slug);
   if (!p) return {};
   return {
-    title: `${p.name}, ${p.title}`,
-    description: p.profilePending ? `${p.name}, ${p.title} at Chevalier Law LLC.` : p.biography?.[0],
+    title: p.title ? `${p.name}, ${p.title}` : p.name,
+    description: p.profilePending ? `${p.name} at Chevalier Law LLC.` : p.biography?.[0],
   };
 }
 
@@ -48,12 +48,10 @@ export default function PersonPage({ params }: { params: { slug: string } }) {
   const experience = pending ? [] : person.experience ?? [];
   const awards = pending ? [] : person.awards ?? [];
   const visible = new Set(visiblePracticeGroups.flatMap((g) => g.items.map((i) => i.slug)));
-  const practiceLinks = pending
-    ? []
-    : (person.practices ?? [])
+  const practiceLinks = (person.practices ?? [])
         .filter((s) => visible.has(s))
         .map((s) => ({ slug: s, name: practiceAreaDetails.find((d) => d.slug === s)?.name ?? s }));
-  const areas = pending ? [] : person.practiceAreas ?? [];
+  const areas = person.practiceAreas ?? [];
   const quals = pending ? [] : (person.qualifications ?? []).filter((q) => q.trim());
 
   const sections = [
@@ -78,7 +76,7 @@ export default function PersonPage({ params }: { params: { slug: string } }) {
                 <li className="flex items-center gap-1.5"><ChevronRight size={12} aria-hidden /><span className="text-white/90" aria-current="page">{person.name}</span></li>
               </ol>
             </nav>
-            <p className="eyebrow">{person.title}</p>
+            <p className="eyebrow">{person.title || "Our People"}</p>
             <h1 className="mt-4 text-5xl leading-[1.02] text-white sm:text-6xl lg:text-7xl">{person.name}</h1>
             <span className="gold-rule mt-8" />
 
@@ -124,7 +122,12 @@ export default function PersonPage({ params }: { params: { slug: string } }) {
           {/* Portrait */}
           <div className="relative mx-auto w-full max-w-sm md:col-span-5 md:mr-0">
             <div className="absolute -left-4 -top-4 hidden h-full w-full border border-brand-gold/40 md:block" />
-            <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-slate-100 to-slate-300">
+            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-300">
+              {!person.photo && (
+                <span className="font-display text-8xl text-brand/40">
+                  {person.name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("")}
+                </span>
+              )}
               {person.photo && (
                 <Image
                   src={person.photo}
@@ -235,6 +238,7 @@ export default function PersonPage({ params }: { params: { slug: string } }) {
                           </Link>
                         </li>
                       ))}
+                      {practiceLinks.length % 2 === 1 && <li className="hidden bg-white sm:block" aria-hidden />}
                     </ul>
                   </>
                 )}

@@ -41,10 +41,13 @@ The current site has 9 practice areas. ✅ marks those 9, where the overview tex
 | Chong Eng Wee | ⛔ removed | The education listed (Manchester, NUS) is not on his profile and was unverified. Replaced with his admissions. Confirm education. |
 | Alvin Lim | ⛔ removed | His "experience" list was a copy of Lim Bee Li's cases, and his education ("Manchester") was copied too. Ask for his own highlights and education. |
 | Melissa Leong | fixed | Phone corrected to +65 6980 8715 (it showed Lim Bee Li's number). |
-| Mark Go, Nadiah Masud, Ng Fang Yao, Wong Zhen Yang, Kenn, Vanessa Poon, Casey Yew, Zhao Bing Ying, Wong Tuck Yan | ✏️ | Their entries held Melissa Leong's bio, email and phone. Rewritten from each person's own profile on the current site. The firm should confirm. |
-| Wong Zhen Yang, Kenn, Wong Tuck Yan | missing | No phone or email on the current site. Ask the firm. |
-| Kenn, Vanessa Poon, Casey Yew | missing | Year or jurisdiction of call incomplete. |
+| Nadiah Masud, Ng Fang Yao, Wong Zhen Yang, Kenn, Vanessa Poon | ✏️ | Their entries held Melissa Leong's bio, email and phone. Rewritten from each person's own profile on the current site. The firm should confirm. |
+| Wong Zhen Yang, Kenn | missing | No phone or email on the current site. Ask the firm. |
+| Kenn, Vanessa Poon | missing | Year or jurisdiction of call incomplete. |
 | Lawyer ↔ practice mapping (`practices` in data/people.ts) | ✏️ | Based on each profile's stated practice group and work highlights. Ask the firm to confirm who should appear on which practice page. |
+
+| Sin Kai Sheng (new, Corporate, Capital Markets & China) | pending | Profile being prepared by him: title, bio, education, admissions, contact details and photo to come. Shows "profile coming soon" until then. |
+| Mark Go, Casey Yew, Zhao Bing Ying, Wong Tuck Yan | removed | Removed from the site on the firm's instruction (9 Dec 2026). |
 
 ## Knowledge & Insights
 
