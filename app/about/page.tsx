@@ -1,68 +1,137 @@
-// app/about/page.tsx
 import Image from "next/image";
-import AboutTabs from "./AboutTabs";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import ContactBand from "@/components/ContactBand";
 
-export const metadata = { title: "Who We Are — Chevalier Law LLC" };
-
-export type TabKey = "who" | "history" | "awards";
-export type Copy = Record<TabKey, { title: string; paragraphs: string[] }>;
-
-const COPY: Copy = {
-  who: {
-    title: "Who We Are",
-    paragraphs: [
-      "Chevalier Law LLC is a boutique law firm with expertise in corporate, capital markets, commercial litigation, international arbitration, and corporate real estate. Its lawyers have worked at major international and local law firms and large SGX-ST listed companies and pride themselves on delivering commercial, efficient, incisive and client-focused solutions.",
-      "We act for a wide range of clients including Singapore and Hong Kong listed companies, issue managers, private equity funds, multinational companies, Chinese conglomerates, asset management companies, developers, construction companies, high net worth individuals, and small and medium enterprises. Our practice areas include mergers & acquisitions, capital markets, commercial litigation, international arbitration, private equity, transactions with PRC elements, corporate real estate and corporate secretarial services."
-    ],
-  },
-  history: {
-    title: "Our History",
-    paragraphs: [
-      "Founded by experienced practitioners, the firm has grown through long-term relationships with clients across key industries such as finance, real estate, technology and consumer goods.",
-      "Our team has led significant cross-border transactions and complex disputes, building a track record for responsive, practical advice."
-    ],
-  },
-  awards: {
-    title: "Awards & Accolades",
-    paragraphs: [
-      "Recognised by regional directories and industry publications for work in corporate, employment and disputes.",
-      "Team members have been cited as leading lawyers and rising stars for consistent delivery and client service."
-    ],
-  },
+export const metadata = {
+  title: "About Us",
+  description:
+    "Chevalier Law LLC is a Singapore boutique law firm with expertise in corporate, capital markets, commercial litigation, international arbitration and corporate real estate.",
 };
+
+const CLIENTS = [
+  "Singapore and Hong Kong listed companies",
+  "Issue managers",
+  "Private equity funds",
+  "Multinational companies",
+  "Chinese conglomerates",
+  "Asset management companies",
+  "Developers and construction companies",
+  "High net worth individuals",
+  "Small and medium enterprises",
+];
+
+/*
+ * "Our History" and "Awards & Accolades" are hidden until the firm supplies real copy.
+ * The previous placeholder text made claims (e.g. directory recognition) that were not verified.
+ * Add the real text here and set `show: true`.
+ */
+const EXTRA_SECTIONS: { id: string; title: string; paragraphs: string[]; show: boolean }[] = [
+  { id: "our-history", title: "Our History", paragraphs: [], show: false },
+  { id: "awards-and-accolades", title: "Awards & Accolades", paragraphs: [], show: false },
+];
 
 export default function AboutPage() {
   return (
-    <main className="bg-white">
-      {/* HERO with overlay */}
-      <section className="relative w-full z-0">
-        <div className="relative w-full h-[42vh] sm:h-[50vh] lg:h-[56vh]">
-          <Image
-            src="/chevalier.jpeg"
-            alt="About Chevalier Law LLC"
-            fill
-            priority
-            sizes="100vw"
-            quality={95}
-            className="object-cover"
-          />
-          {/* Subtle dark overlay for legibility */}
-          <div className="absolute inset-0 bg-black/20"></div>
+    <>
+      <PageHero
+        eyebrow="About Us"
+        title="A boutique firm built on experience"
+        intro="Commercial, efficient, incisive and client-focused legal solutions."
+        image="/about-hero.webp"
+        imagePosition="center 70%"
+        crumbs={[{ label: "About Us" }]}
+      />
 
-          {/* Title overlay; doesn't capture clicks */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <h1 className="px-4 text-3xl sm:text-5xl font-semibold tracking-wider text-white drop-shadow"
-                style={{ letterSpacing: "0.08em" }}>
-              ABOUT US
-            </h1>
-          </div>
+      {/* Who we are */}
+      <section id="who-we-are" className="section">
+        <div className="container grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <p className="eyebrow">Who We Are</p>
+            <h2 className="section-title mt-4">Experienced practitioners, personal attention.</h2>
+            <span className="gold-rule mt-8" />
+          </Reveal>
+          <Reveal className="prose-legal lg:col-span-7" delay={120}>
+            <p>
+              Chevalier Law LLC is a boutique law firm with expertise in corporate, capital
+              markets, commercial litigation, international arbitration, and corporate real
+              estate. Its lawyers have worked at major international and local law firms and large
+              SGX-ST listed companies and pride themselves on delivering commercial, efficient,
+              incisive and client-focused solutions.
+            </p>
+            <p>
+              Our practice areas include mergers &amp; acquisitions, capital markets, commercial
+              litigation, international arbitration, private equity, transactions with PRC
+              elements, corporate real estate and corporate secretarial services.
+            </p>
+            <Link href="/practice-areas" className="link-arrow group mt-8">
+              Explore our practice areas
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
         </div>
       </section>
 
-      {/* Tabs + Content (client) */}
-      <section className="container py-6 sm:py-8 relative z-10">
-        <AboutTabs copy={COPY} />
+      {/* Who we act for */}
+      <section className="bg-brand py-20 text-white sm:py-24">
+        <div className="container grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <p className="eyebrow">Our Clients</p>
+            <h2 className="section-title mt-4 text-white">Who we act for</h2>
+          </Reveal>
+          <Reveal className="lg:col-span-8" delay={120}>
+            <ul className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+              {CLIENTS.map((c) => (
+                <li key={c} className="flex items-center gap-3 bg-brand px-5 py-5 text-[15px] text-white/85">
+                  <span className="h-px w-4 shrink-0 bg-brand-gold" />
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </section>
-    </main>
+
+      {/* International association */}
+      <section className="section">
+        <div className="container grid items-center gap-12 lg:grid-cols-2">
+          <Reveal className="relative aspect-[4/3] overflow-hidden">
+            <Image src="/china_practice.jpg" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="eyebrow">International Reach</p>
+            <h2 className="section-title mt-4">In association with Curtis</h2>
+            <span className="gold-rule mt-8" />
+            <div className="prose-legal mt-8">
+              <p>
+                We are in an association with Curtis, Mallet-Prevost, Colt &amp; Mosle LLP, a
+                full-service international law firm headquartered in New York, with offices across
+                the United States, Europe, Latin America, the Middle East and Asia.
+              </p>
+              <p>
+                Our in-depth local knowledge and experience, together with Curtis&rsquo;
+                international reach and expertise, allows us to be effective and deliver
+                value-added services on cross-border transactions and disputes.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {EXTRA_SECTIONS.filter((s) => s.show).map((s) => (
+        <section key={s.id} id={s.id} className="section border-t border-slate-200">
+          <div className="container grid gap-12 lg:grid-cols-12">
+            <h2 className="section-title lg:col-span-5">{s.title}</h2>
+            <div className="prose-legal lg:col-span-7">
+              {s.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <ContactBand />
+    </>
   );
 }

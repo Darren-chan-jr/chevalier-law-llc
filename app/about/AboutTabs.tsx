@@ -2,7 +2,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { Copy, TabKey } from "./page";
+// NOTE: no longer used by app/about/page.tsx (the About page now shows sections instead of tabs). Safe to delete.
+type TabKey = "who" | "history" | "awards";
+type Copy = Record<TabKey, { title: string; paragraphs: string[] }>;
 
 const HASH_TO_TAB: Record<string, TabKey> = {
   "#who-we-are": "who",

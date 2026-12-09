@@ -13,9 +13,13 @@ export type InsightPost = {
   image?: string;     // /public path
   featured?: boolean;
   content?: InsightBlock[];  // ← NEW
+  /** true for template/demo posts: they are never shown on the site */
+  sample?: boolean;
 };
 
-// Example post with content:
+// NOTE: the three posts below are TEMPLATE PLACEHOLDERS (generic titles, made-up dates, no real author).
+// They are not from the firm and are hidden from the site with `sample: true`.
+// Replace them with real articles from the firm, without `sample`, and they will appear automatically.
 export const insightPosts: InsightPost[] = [
     {
       slug: "legal-consultation-and-advice",
@@ -24,6 +28,7 @@ export const insightPosts: InsightPost[] = [
       excerpt: "Key regulatory developments and how they may affect your business.",
       image: "/insights/feat-1.jpg",
       featured: true,
+      sample: true,
       content: [
         { type: "paragraph", text: "This article summarises recent developments and provides practical guidance for in-house teams." },
         { type: "heading", level: 2, text: "Key Takeaways" },
@@ -46,6 +51,7 @@ export const insightPosts: InsightPost[] = [
         excerpt: "Recent decisions and practical takeaways for in-house counsel.",
         image: "/insights/feat-2.jpg",
         featured: true,
+      sample: true,
     },
     {
         slug: "crime-civil-law-justice-rights",
@@ -54,16 +60,20 @@ export const insightPosts: InsightPost[] = [
         excerpt: "A primer on rights, remedies and procedure.",
         image: "/insights/feat-3.jpg",
         featured: true,
+      sample: true,
     },
     // …other posts…
   ];
 
-  export const featuredInsights = insightPosts.filter(p => p.featured);
+  /** Posts that are shown on the site */
+  export const publishedPosts = insightPosts.filter((p) => !p.sample);
+  export const featuredInsights = publishedPosts.filter((p) => p.featured);
   
-  export function formatPostDate(iso: string, string:"en-US") {
-    return new Date(iso).toLocaleDateString(undefined, {
+  export function formatPostDate(iso: string, locale: string = "en-SG") {
+    return new Date(iso).toLocaleDateString(locale, {
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "Asia/Singapore",
     });
   }

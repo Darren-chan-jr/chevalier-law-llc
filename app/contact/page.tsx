@@ -1,135 +1,123 @@
-// app/contact/page.tsx
-import Image from "next/image";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
-import Link from "next/link";
+import { Clock, Mail, MapPin, Phone, Printer } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import EnquiryForm from "@/components/EnquiryForm";
 
 export const metadata = {
-  title: "Contact — Chevalier Law LLC",
-  description:
-    "Phone, address, opening hours and directions to Chevalier Law LLC.",
+  title: "Contact Us",
+  description: "Phone, email, address, opening hours and directions to Chevalier Law LLC, 112 Robinson Road, Singapore.",
 };
+
+const BUSES =
+  "10, 10e, 97, 97e, 106, 133, 196, 196e, 513, 651, 652, 653, 654, 655, 657, 660, 660M, 661, 663, 665, 666, 667, 668, 670, 671, 672, 674, 680E, 888E, 951E, 982E";
 
 export default function ContactPage() {
   return (
-    <main>
-      {/* HERO */}
-      <section className="relative h-[220px] sm:h-[260px] overflow-hidden">
-        {/* Replace with your banner: /public/contact/hero.jpg */}
-        <Image
-          src="/contact/hero.jpg"
-          alt="Contact"
-          fill
-          className="object-cover"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-black/30" />
-        {/* Title overlay; doesn't capture clicks */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <h1 className="px-4 text-3xl sm:text-5xl font-semibold tracking-wider text-white drop-shadow"
-              style={{ letterSpacing: "0.08em" }}>
-            Contact Us
-          </h1>
-        </div>
-      </section>
+    <>
+      <PageHero
+        eyebrow="Contact Us"
+        title="Let’s talk about your matter"
+        intro="Reach us by phone or email, or send an enquiry and the right lawyer will get back to you."
+        image="/contact/hero.webp"
+        size="sm"
+        crumbs={[{ label: "Contact" }]}
+      />
 
-      {/* BODY */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
-        <h2 className="text-2xl sm:text-[26px] font-semibold text-gray-900">
-          Have Any Questions?
-          <br className="hidden sm:block" /> Feel Free To Contact Us!
-        </h2>
+      <section className="section pt-16">
+        <div className="container grid gap-16 lg:grid-cols-12">
+          {/* Details */}
+          <div className="lg:col-span-5">
+            <p className="eyebrow">Our Office</p>
+            <h2 className="mt-3 text-4xl">Chevalier Law LLC</h2>
+            <span className="gold-rule mt-5" />
 
-        {/* Four items */}
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <InfoCard
-            icon={<Phone className="h-5 w-5" />}
-            title="Phone Numbers"
-          >
-            <div>T: +65 6980 8710</div>
-            <div>F: +65 6980 8906</div>
-          </InfoCard>
+            <dl className="mt-10 space-y-7">
+              <Item icon={<MapPin size={18} />} label="Address">
+                112 Robinson Road #04-02
+                <br />
+                Singapore 068902
+              </Item>
+              <Item icon={<Phone size={18} />} label="Telephone">
+                <a href="tel:+6569808710" className="hover:text-brand-gold">+65 6980 8710</a>
+              </Item>
+              <Item icon={<Printer size={18} />} label="Fax">+65 6980 8906</Item>
+              <Item icon={<Mail size={18} />} label="Email">
+                <a href="mailto:info@chevalierlawllc.com" className="hover:text-brand-gold">info@chevalierlawllc.com</a>
+              </Item>
+              <Item icon={<Clock size={18} />} label="Opening Hours">
+                Monday – Friday, 9:00am – 6:00pm
+              </Item>
+            </dl>
+          </div>
 
-          <InfoCard icon={<MapPin className="h-5 w-5" />} title="Physical Address">
-            <div>112 Robinson Road</div>
-            <div>#04-02</div>
-            <div>Singapore 068902</div>
-          </InfoCard>
-
-          <InfoCard icon={<Clock className="h-5 w-5" />} title="Opening Hours">
-            <div>Mon–Fri</div>
-            <div>09:00AM – 06:00PM</div>
-          </InfoCard>
-
-          <InfoCard icon={<Mail className="h-5 w-5" />} title="Email Address">
-            <Link
-              href="mailto:info@chevalierlawllc.com"
-              className="text-brand hover:underline"
-            >
-              info@chevalierlawllc.com
-            </Link>
-          </InfoCard>
-        </div>
-
-        {/* Getting here */}
-        <div className="mt-10">
-          <h3 className="text-lg font-semibold text-gray-900">Getting Here</h3>
-
-          <div className="mt-4 space-y-5 text-[15px] leading-7 text-gray-800">
-            <div>
-              <strong>By car—</strong>
-              <div>You can park at Oxley Tower, Robinson Centre or SBF Center.</div>
-            </div>
-
-            <div>
-              <strong>By taxi—</strong>
-              <div>The nearest taxi stand is at E15 Taxi Stand along Robinson Road.</div>
-            </div>
-
-            <div>
-              <strong>By train—</strong>
-              <div>
-                Alight at Tanjong Pagar MRT station (Exit A) / Telok Ayer MRT station (Exit F) /
-                Shenton Way MRT station (Exit 6)
-              </div>
-            </div>
-
-            <div>
-              <strong>By bus—</strong>
-              <div>Nearest Bus Stop: 80 Robinson Road</div>
-              <div className="mt-1">
-                Nearest bus service numbers: 10, 10e, 97, 97e, 106, 133, 196, 196e, 513, 651, 652,
-                653, 654, 655, 657, 660, 660M, 661, 663, 665, 666, 667, 668, 670, 671, 672, 674,
-                680E, 888E, 951E, 982E
-              </div>
+          {/* Form */}
+          <div className="border border-slate-200 p-8 sm:p-10 lg:col-span-7">
+            <p className="eyebrow">Send an Enquiry</p>
+            <h2 className="mt-3 text-4xl">How can we help?</h2>
+            <div className="mt-10">
+              <EnquiryForm />
             </div>
           </div>
         </div>
       </section>
-    </main>
+
+      {/* Map + getting here */}
+      <section className="grid bg-brand-ivory lg:grid-cols-2">
+        <div className="relative min-h-[360px] lg:min-h-[520px]">
+          <iframe
+            title="Map showing 112 Robinson Road, Singapore 068902"
+            src="https://www.google.com/maps?q=112+Robinson+Road,+Singapore+068902&output=embed"
+            className="absolute inset-0 h-full w-full grayscale-[60%]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+        <div className="px-5 py-16 sm:px-12 lg:py-20">
+          <p className="eyebrow">Getting Here</p>
+          <h2 className="mt-3 text-4xl">Directions</h2>
+          <span className="gold-rule mt-5" />
+          <dl className="mt-10 space-y-6 text-[15px] leading-relaxed">
+            <div>
+              <dt className="font-semibold text-brand">By train</dt>
+              <dd className="mt-1 text-slate-600">
+                Tanjong Pagar MRT (Exit A), Telok Ayer MRT (Exit F) or Shenton Way MRT (Exit 6).
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-brand">By car</dt>
+              <dd className="mt-1 text-slate-600">Parking is available at Oxley Tower, Robinson Centre or SBF Center.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-brand">By taxi</dt>
+              <dd className="mt-1 text-slate-600">The nearest taxi stand is E15, along Robinson Road.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-brand">By bus</dt>
+              <dd className="mt-1 text-slate-600">
+                Nearest stop: 80 Robinson Road.
+                <details className="mt-2">
+                  <summary className="cursor-pointer text-sm text-brand underline decoration-brand-gold underline-offset-4">
+                    Show bus services
+                  </summary>
+                  <p className="mt-2 text-sm">{BUSES}</p>
+                </details>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </>
   );
 }
 
-/* --- little helper for the four info tiles --- */
-function InfoCard({
-  icon,
-  title,
-  children,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  children: React.ReactNode;
-}) {
+function Item({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-gray-200 p-4">
-      <div className="flex items-start gap-3">
-        <div className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white">
-          {icon}
-        </div>
-        <div>
-          <div className="font-semibold text-gray-900">{title}</div>
-          <div className="mt-1 text-gray-700 text-[15px] leading-6">{children}</div>
-        </div>
+    <div className="flex gap-5">
+      <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center border border-brand-gold/50 text-brand-gold">
+        {icon}
+      </span>
+      <div>
+        <dt className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-slate-500">{label}</dt>
+        <dd className="mt-1 text-[16px] leading-relaxed text-brand">{children}</dd>
       </div>
     </div>
   );

@@ -1,106 +1,34 @@
-"use client";
-
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { Linkedin, Facebook, Twitter, Instagram } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import type { Person } from "@/data/people";
 
-type Person = {
-  slug: string;
-  name: string;
-  title: string;
-  practiceAreas: string[];
-  photo?: string;
-  social?: { linkedin?: string; facebook?: string; twitter?: string; instagram?: string };
-};
-
-export default function PersonTile({ person }: { person: Person }) {
-  const router = useRouter();
-  const goto = () => router.push(`/people/${person.slug}`);
-
+/** Card used on the People page, the homepage and practice pages. */
+export default function PersonTile({ person }: { person: Pick<Person, "slug" | "name" | "title" | "photo"> }) {
   return (
-    <article
-      role="link"
-      tabIndex={0}
-      aria-label={`View ${person.name}'s profile`}
-      onClick={goto}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          goto();
-        }
-      }}
-      className="
-        group cursor-pointer text-center rounded-2xl border bg-white p-4
-        shadow-sm transition-all duration-200 ease-out
-        hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl
-        focus:outline-none focus-visible:ring-2 focus-visible:ring-brand
-      "
-    >
-      {/* Photo / placeholder */}
-      <div className="relative mx-auto w-56 h-72 sm:w-64 sm:h-80 overflow-hidden rounded-md bg-gray-200">
-        {person.photo ? (
-          <Image src={person.photo} alt={person.name} fill className="object-cover grayscale-[35%]" />
-        ) : null}
+    <Link href={`/people/${person.slug}`} className="group block">
+      <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
+        {person.photo && (
+          <Image
+            src={person.photo}
+            alt={person.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        )}
+        {/* gold bar that slides in on hover */}
+        <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand-gold transition-transform duration-500 group-hover:scale-x-100" />
       </div>
-
-      {/* Name / role */}
       <div className="mt-4">
-        <h3 className="font-semibold group-hover:text-brand transition-colors">{person.name}</h3>
-        <div className="text-sm text-gray-600">{person.title}</div>
-
-        <div className="mt-1 text-xs text-gray-600">Practice</div>
-        <div className="text-xs text-gray-500 italic">“{person.practiceAreas.join(", ")}”</div>
+        <h3 className="text-[22px] leading-tight transition-colors group-hover:text-brand-light sm:text-2xl">
+          {person.name}
+        </h3>
+        <p className="mt-1 text-[13px] uppercase tracking-[0.12em] text-slate-500">{person.title}</p>
+        <span className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-gold opacity-0 transition-opacity group-hover:opacity-100">
+          View profile <ArrowRight size={13} />
+        </span>
       </div>
-
-      {/* Socials (don’t trigger card navigation) */}
-      {person.social && (
-        <div className="mt-2 flex items-center justify-center gap-3 text-gray-700">
-          {person.social.linkedin && (
-            <a
-              href={person.social.linkedin}
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Linkedin size={16} />
-            </a>
-          )}
-          {person.social.facebook && (
-            <a
-              href={person.social.facebook}
-              aria-label="Facebook"
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Facebook size={16} />
-            </a>
-          )}
-          {person.social.twitter && (
-            <a
-              href={person.social.twitter}
-              aria-label="Twitter/X"
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Twitter size={16} />
-            </a>
-          )}
-          {person.social.instagram && (
-            <a
-              href={person.social.instagram}
-              aria-label="Instagram"
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Instagram size={16} />
-            </a>
-          )}
-        </div>
-      )}
-    </article>
+    </Link>
   );
 }

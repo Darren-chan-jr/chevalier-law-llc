@@ -1,78 +1,57 @@
-import Image from "next/image";
+import PageHero from "@/components/PageHero";
 import PostCard from "@/components/PostCard";
-import { featuredInsights, formatPostDate } from "@/data/insights";
+import Reveal from "@/components/Reveal";
+import { publishedPosts } from "@/data/insights";
 
 export const metadata = {
-  title: "Knowledge & Insights — Chevalier Law LLC",
+  title: "Knowledge & Insights",
   description:
-    "Legal updates and publications on the latest regulatory developments that matter to clients and friends of the firm.",
+    "Legal updates and publications on the latest legal and regulatory developments that matter to our clients and friends.",
 };
 
 export default function InsightsPage() {
-  const featured = featuredInsights.map(p => ({
-    ...p,
-    dateLabel: formatPostDate(p.date, "en-US"),
-  }));
+  const posts = [...publishedPosts].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <main>
-      {/* Hero */}
-      <section className="relative h-[220px] sm:h-[260px] overflow-hidden">
-        <Image
-          src="/insights/hero.jpg"
-          alt="Knowledge & Insights"
-          fill
-          className="object-cover"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-black/30" />
-        {/* Title overlay; doesn't capture clicks */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <h1 className="px-4 text-3xl sm:text-5xl font-semibold tracking-wider text-white drop-shadow"
-              style={{ letterSpacing: "0.08em" }}>
-            Knowledge & Insights
-          </h1>
+    <>
+      <PageHero
+        eyebrow="Knowledge & Insights"
+        title="Legal updates and publications"
+        intro="The latest legal and regulatory developments that matter to our clients and friends."
+        image="/insights/hero.webp"
+        crumbs={[{ label: "Knowledge & Insights" }]}
+      />
+
+      <section className="section pt-16">
+        <div className="container">
+          <p className="max-w-3xl border-l-2 border-brand-gold pl-5 text-sm leading-relaxed text-slate-500">
+            The legal updates and publications on this site are for general information only and
+            should not be considered legal advice.
+          </p>
+
+          {posts.length === 0 ? (
+            <div className="mt-12 border border-slate-200 bg-brand-ivory p-10 text-center sm:p-14">
+              <h2 className="text-3xl">Articles coming soon</h2>
+              <span className="gold-rule mx-auto mt-5" />
+              <p className="mx-auto mt-6 max-w-xl text-slate-600">
+                Our first legal updates will be published here shortly. In the meantime, follow us on{" "}
+                <a href="https://www.linkedin.com/company/chevalierlawllc" target="_blank" rel="noreferrer" className="text-brand underline decoration-brand-gold underline-offset-4">
+                  LinkedIn
+                </a>{" "}
+                or contact us with any questions.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {posts.map((p, i) => (
+                <Reveal key={p.slug} delay={(i % 3) * 80}>
+                  <PostCard slug={p.slug} title={p.title} date={p.date} excerpt={p.excerpt} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
-
-      {/* Intro + Featured */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
-        <div className="prose max-w-none text-[15px] leading-7 text-gray-700">
-          <p>
-            At Chevalier Law LLC, we provide legal updates and publications on the latest legal and
-            regulatory developments that matter to our clients and friends.
-          </p>
-          <p>
-            You are encouraged to look through our online legal updates and publications by using the
-            search function below.
-          </p>
-          <p className="text-gray-600">
-            <strong>Note:</strong> The legal updates and publications on this site are for general
-            information only and should not be considered legal advice.
-          </p>
-        </div>
-
-        {/* (Optional) lightweight search bar - filters titles only */}
-        {/* Remove this block if you don't want a search yet */}
-        {/* <InsightsSearch /> */}
-
-        <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-gray-700">
-          Featured Posts
-        </h2>
-
-        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredInsights.map((p) => (
-            <PostCard
-              key={p.slug}
-              slug={p.slug}
-              title={p.title}
-              date={p.date}
-              image={p.image}
-            />
-          ))}
-        </div>
-      </section>
-    </main>
+    </>
   );
 }

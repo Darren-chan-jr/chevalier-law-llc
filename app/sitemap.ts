@@ -8,5 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://chevalierlawllc.com/practice-areas", changeFrequency: "weekly", priority: 0.8 },
     { url: "https://chevalierlawllc.com/insights", changeFrequency: "weekly", priority: 0.6 },
     { url: "https://chevalierlawllc.com/contact", changeFrequency: "yearly", priority: 0.3 },
+    { url: "https://chevalierlawllc.com/disclaimer", changeFrequency: "yearly", priority: 0.1 },
   ];
 }

@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx}",
@@ -8,15 +9,26 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "rgba(17,39,60,1)", // your main navy
-          light: "rgba(17,39,60,0.85)",
-          dark: "rgba(17,39,60,1)",
-          accent: "#B19D70" // keep gold accent if you want contrast
-        }
+          DEFAULT: "#11273C", // main navy (unchanged from the current site)
+          light: "#1B3A57",
+          dark: "#0B1B2A",
+          accent: "#B19D70", // gold accent
+          gold: "#B19D70",
+          "gold-light": "#CDBF9C",
+          ivory: "#F7F5F0", // warm off-white for alternating sections
+        },
       },
       fontFamily: {
-        brand: ['"Cinzel"', 'serif']
-      }
+        brand: ['"Cinzel"', "serif"], // wordmark only
+        display: ['"Cormorant Garamond"', "Georgia", "serif"], // headings
+        sans: ['"Inter Variable"', "Inter", "system-ui", "sans-serif"], // body
+      },
+      letterSpacing: {
+        eyebrow: "0.22em",
+      },
+      maxWidth: {
+        site: "76rem",
+      },
     },
   },
   plugins: [],

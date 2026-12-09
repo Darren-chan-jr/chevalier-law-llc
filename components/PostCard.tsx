@@ -1,46 +1,42 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { formatPostDate } from "@/data/insights";
 
+/** Text-led article card: works with or without a cover image. */
 export default function PostCard({
   slug,
   title,
   date,
-  image,
+  excerpt,
+  tag,
 }: {
   slug: string;
   title: string;
   date: string;
-  image?: string;
+  excerpt?: string;
+  tag?: string;
+  image?: string; // kept for compatibility; not shown
 }) {
-  const href = `/insights/${encodeURIComponent(slug)}`;
   return (
     <Link
-      href={href}
-      className="group block rounded-xl overflow-hidden bg-white ring-1 ring-gray-200 shadow-sm
-                 hover:shadow-md hover:ring-brand/40 transition-transform duration-200 ease-out
-                 hover:-translate-y-0.5"
+      href={`/insights/${encodeURIComponent(slug)}`}
+      className="group flex h-full flex-col border border-slate-200 bg-white p-8 transition-colors duration-300 hover:border-brand-gold"
     >
-      <div className="relative aspect-[4/3] bg-gray-100">
-        <Image
-          src={image ?? "/insights/placeholder.jpg"}
-          alt={title}
-          fill
-          className="object-cover"
-          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 400px"
-        />
+      <div className="flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] text-slate-500">
+        <time dateTime={date}>{formatPostDate(date)}</time>
+        {tag && (
+          <>
+            <span className="h-3 w-px bg-slate-300" />
+            <span className="text-brand-gold">{tag}</span>
+          </>
+        )}
       </div>
-
-      <div className="p-4">
-        <div className="text-[12px] text-gray-500">{formatPostDate(date, "en-US")}</div>
-        <h3 className="mt-1 text-base font-medium text-gray-900 line-clamp-2 group-hover:text-brand">
-          {title}
-        </h3>
-
-        <div className="mt-3 text-[12px] font-semibold tracking-wide text-brand/80">
-          READ MORE →
-        </div>
-      </div>
+      <h3 className="mt-5 text-[26px] leading-tight transition-colors group-hover:text-brand-light">{title}</h3>
+      {excerpt && <p className="mt-4 line-clamp-3 leading-relaxed text-slate-600">{excerpt}</p>}
+      <span className="link-arrow mt-auto pt-8">
+        Read more
+        <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+      </span>
     </Link>
   );
 }
